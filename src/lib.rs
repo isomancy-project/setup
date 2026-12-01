@@ -1,6 +1,14 @@
-//! The default project-wide definitions for the Isomancy engine.
+//! The global setup.
 //!
-//! Games replace this crate with their own version, using Cargo's `[patch]`.
+//! Define the world space here. See [`Space`] for more information. The engine
+//! needs the following items, so keep their names:
+//!
+//! - [`WorldSpace`]
+//! - [`BASE_VIEW_HEIGHT`]
+//! - [`DEPTH_MARGIN`]
+//!
+//! Feel free to add anything else related to the setup, but do not depend on
+//! the engine or the game. Games can access this crate as `isomancy::setup`.
 
 #![warn(missing_docs)]
 
@@ -9,7 +17,11 @@ use isomancy_math::{HexSpace3D, Matrix, Space};
 
 /// The world space.
 ///
-/// Has a hexagonal basis and forms the foundation of the world.
+/// It forms the foundation of the world. By default, it has a hexagonal basis
+/// with a perpendicular height axis.
+///
+/// Vectors can only be sent to the GPU if their space implements [`Pod`] and
+/// [`Zeroable`]. Deriving `Pod` requires `#[repr(transparent)]` or `#[repr(C)]`.
 #[repr(transparent)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Pod, Zeroable)]
 pub struct WorldSpace;
